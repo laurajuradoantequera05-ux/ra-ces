@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raíces · Aceite de oliva virgen extra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Libre+Caslon+Text:ital@0;1&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, elegant, told like a Regency novel.
+   IDEA: the oil's story as a little illustrated book in chapters, then a points card sealed with wax.
+   PICTURE: watercolour Pemberley, olive branches, the label, and Laura's watercolour rewards.
+   COLOUR and TYPE: old paper, olive green, wine wax, gold; Great Vibes, Libre Caslon italic, EB Garamond.
+   LAYOUT: hero; story in three chapters; rewards; QR points desk; collection with locked deliveries; footer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F4EAD5,#1C2214);--paper:light-dark(#FBF4E4,#252D1B);--ink:light-dark(#3A3524,#EDE4CC);
+--soft:light-dark(#6B6450,#BDB49A);--olive:light-dark(#4E5B2C,#B9C38A);--wine:light-dark(#7A2A2E,#E0918A);
+--gold:light-dark(#A9843A,#D6B46A);--line:light-dark(rgba(169,132,58,.38),rgba(214,180,106,.3));--wax:#8E2A2E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 'EB Garamond',Georgia,serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3,h4,p{margin:0}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.kicker{font:600 14px 'Cormorant Garamond';letter-spacing:.12em;color:var(--gold)}
+.h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(46px,6vw,70px);color:var(--olive);line-height:1.05;margin:6px 0 14px;text-wrap:balance}
+.lead{font-family:'Libre Caslon Text',Georgia,serif;font-style:italic;color:var(--wine);font-size:clamp(19px,2.2vw,23px)}
+.intro{max-width:40em;color:var(--soft)}
+.small{font-size:14px;color:var(--soft)}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav .brand{font-family:'Great Vibes';font-size:32px;color:var(--olive);text-decoration:none}
+nav ul{list-style:none;display:flex;gap:6px 22px;margin:0;padding:0;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--wine)}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:30px;background:var(--olive);color:var(--bg);font:600 16px 'EB Garamond';text-decoration:none;border:0;cursor:pointer}
+.cta.alt{background:transparent;color:var(--olive);border:1.5px solid var(--olive)}
+.cta[disabled]{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{position:relative;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:url(t2scene.jpg) center 60%/cover;opacity:.5;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)}
+@media (prefers-color-scheme:dark){.hero .bg{opacity:.22}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.hero h1{font-family:'Great Vibes';font-weight:400;font-size:clamp(64px,9vw,118px);color:var(--olive);line-height:.95}
+.hero .kicker{margin-bottom:18px}
+.hero .lead{margin:12px 0 18px}
+.hero .label{filter:drop-shadow(0 18px 28px rgba(60,45,20,.35));max-width:420px;justify-self:center;animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:rotate(2deg)}50%{transform:rotate(1deg) translateY(-8px)}}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.chapter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line)}
+.chapter.first{border-top:0}
+.chapter.flip .art{order:2}
+.chapter .art img{border-radius:220px 220px 10px 10px;aspect-ratio:4/5;object-fit:cover;width:100%;max-width:420px;margin:0 auto;box-shadow:0 20px 40px rgba(60,45,20,.18)}
+.num{font-family:'Great Vibes';font-size:48px;color:var(--wine);line-height:1}
+.chapter h3{font-family:'Libre Caslon Text';font-style:italic;font-weight:400;font-size:clamp(26px,3vw,34px);color:var(--olive);margin:4px 0 12px}
+.chapter p+p{margin-top:12px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:26px 0 8px}
+.how div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg)}
+.how .n{font-family:'Great Vibes';font-size:38px;color:var(--wine);line-height:1}
+.gifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+.gift{background:#F6ECD6;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.gift img{aspect-ratio:1.12;object-fit:cover;width:100%}
+.gift .f{padding:14px 18px 18px;display:flex;flex-direction:column;gap:10px;background:var(--paper);flex:1}
+.gift .f p{font-size:15px;color:var(--soft);flex:1}
+.gift .bar{height:8px;border-radius:8px;background:color-mix(in srgb,var(--gold) 22%,transparent);overflow:hidden}
+.gift .bar i{display:block;height:100%;background:var(--olive);width:0;transition:width .8s ease}
+.gift .cta{min-height:40px;font-size:15px}
+.gift.ok{outline:2px solid var(--olive)}
+.desk{background:var(--olive);color:var(--bg)}
+.desk .kicker{color:light-dark(#E7D39A,#4E5B2C)}.desk .h2{color:var(--bg)}.desk .intro{color:light-dark(#E9E4CF,#2E3520)}
+.redeem{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;margin-top:26px}
+.card{background:var(--paper);color:var(--ink);border-radius:20px;padding:clamp(22px,3vw,34px)}
+form{display:flex;flex-direction:column;gap:12px}
+label{font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1 1 200px;min-height:48px;font:500 18px 'EB Garamond';letter-spacing:.08em;text-transform:uppercase;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.msg{min-height:1.6em;color:var(--wine);font-style:italic}
+.letter{height:230px;display:grid;place-items:center}
+.env{position:relative;width:min(340px,100%);height:200px;background:light-dark(#EFE2C4,#3A4329);border-radius:6px;box-shadow:0 14px 30px rgba(40,30,10,.25);overflow:hidden}
+.env .in{position:absolute;inset:14px;background:var(--bg);border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;transform:translateY(100%);transition:transform .9s cubic-bezier(.2,.8,.2,1) .35s}
+.env .in h4{font-family:'Great Vibes';font-size:46px;color:var(--olive);font-weight:400;line-height:1}
+.env .flap{position:absolute;left:0;right:0;top:0;height:115px;background:light-dark(#E4D3AE,#46502F);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s ease}
+.env .seal{position:absolute;left:50%;top:88px;width:56px;height:56px;margin-left:-28px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#B5454A,var(--wax) 60%,#5E1A1D);display:grid;place-items:center;color:#F4D9B0;font:28px 'Great Vibes';box-shadow:0 3px 6px rgba(0,0,0,.3);transition:opacity .3s}
+.env.open .flap{transform:rotateX(180deg)}.env.open .seal{opacity:0}.env.open .in{transform:translateY(0)}
+.total{font-family:'Great Vibes';font-size:clamp(70px,9vw,104px);color:var(--olive);line-height:1;margin:8px 0 0}
+.next{font-family:'Libre Caslon Text';font-style:italic;color:var(--wine);margin:6px 0 14px}
+.hist{list-style:none;padding:0;margin:0;font-size:15px;color:var(--soft);max-height:150px;overflow:auto}
+.hist li{padding:5px 0;border-bottom:1px dotted var(--line);display:flex;justify-content:space-between;gap:10px}
+.demo{font-size:14px;color:var(--soft);margin-top:8px}
+.demo button{background:none;border:0;padding:4px 6px;font:600 14px 'EB Garamond';color:var(--olive);text-decoration:underline;cursor:pointer;min-height:32px}
+.coll{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:28px}
+.vol{border-radius:200px 200px 14px 14px;padding:44px 20px 26px;text-align:center;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:6px}
+.vol.now{background:var(--olive);color:var(--bg);border:0}
+.vol .n{font-family:'Great Vibes';font-size:44px;color:var(--wine);line-height:1}
+.vol.now .n{color:light-dark(#E7D39A,#7A2A2E)}
+.vol h3{font-family:'Libre Caslon Text';font-style:italic;font-weight:400;font-size:19px;margin:6px 0}
+.vol.locked{background:light-dark(#DDDAD3,#3A3A36);border-color:light-dark(#C9C5BC,#55544E)}
+.vol.locked .n{color:light-dark(#8C8780,#A9A59C)}
+.vol.locked .small{color:light-dark(#8C8780,#A9A59C)}
+.vol .lock{margin:8px 0 4px}
+footer{border-top:1px solid var(--line);text-align:center}
+footer .s{font-family:'Great Vibes';font-size:52px;color:var(--olive)}
+@media (max-width:900px){.gifts{grid-template-columns:repeat(2,minmax(0,1fr))}.coll{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.hero .wrap,.redeem,.chapter{grid-template-columns:1fr}.chapter.flip .art{order:0}.how{grid-template-columns:1fr}.hero .label{max-width:300px}}
+@media (max-width:560px){nav ul{display:none}.gifts{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="#inicio">Raíces</a>
+<ul><li><a href="#historia">Nuestra historia</a></li><li><a href="#regalos">Regalos</a></li><li><a href="#coleccion">Colección</a></li></ul></div></nav>
+
+<header class="hero" id="inicio"><div class="bg"></div><div class="wrap">
+<div>
+<p class="kicker">RAÍCES · ACEITE DE OLIVA VIRGEN EXTRA</p>
+<h1>Lo que nos pertenece</h1>
+<p class="lead">Hay sabores que te devuelven a casa.</p>
+<p>Un aceite de oliva virgen extra inspirado en <i>Orgullo y prejuicio</i>. Con cada compra, el libro y un regalo.</p>
+<div class="btns"><a class="cta" href="#historia">Leer nuestra historia</a><a class="cta alt" href="#canjear">Tengo un código QR</a></div>
+</div>
+<img class="label" src="logo.webp" alt="Etiqueta de Raíces: aceite de oliva virgen">
+</div></header>
+
+<section class="band" id="historia"><div class="wrap">
+<p class="kicker">NUESTRA HISTORIA</p>
+<h2 class="h2">Un aceite contado como una novela</h2>
+<p class="intro">Por qué un aceite de oliva nace de la novela más famosa de Jane Austen.</p>
+
+<div class="chapter first"><div class="art"><img src="t1.jpg" alt="Rama de olivo con aceitunas en acuarela"></div>
+<div><p class="num">Capítulo i</p><h3>Un olivar que se hereda</h3>
+<p>Todo empieza en un olivar familiar, plantado por los abuelos y cuidado generación tras generación. En casa de los Bennet, la tierra no podía pasar a las hijas. En la nuestra, sí: el olivar lo heredan ellas.</p>
+<p>Por eso nuestro aceite no habla de apellidos ni de fortunas, sino de raíces: de la tierra de la que eres.</p></div></div>
+
+<div class="chapter flip"><div class="art"><img src="t4.jpg" alt="Elizabeth Bennet de espaldas mirando el paisaje, en acuarela"></div>
+<div><p class="num">Capítulo ii</p><h3>No lo juzgues a la primera</h3>
+<p>Un buen virgen extra amarga y pica un poco en la garganta. Hay quien piensa que está malo, y es justo al revés: es la señal de un aceite de calidad.</p>
+<p>Lo mismo le pasa a Elizabeth con Darcy. La primera impresión engaña, y lo mejor se descubre con el tiempo. La novela, de hecho, iba a titularse <i>Primeras impresiones</i>.</p></div></div>
+
+<div class="chapter"><div class="art"><img src="t2.jpg" alt="La mansión de Pemberley en acuarela"></div>
+<div><p class="num">Capítulo iii</p><h3>Por qué nos llamamos Raíces</h3>
+<p>Pemberley es la casa de Darcy. Cuando Elizabeth la visita, descubre quién es él de verdad: un hombre generoso, querido por su gente y unido a su tierra. Pemberley son sus raíces.</p>
+<p>Las nuestras están en el olivar. Por eso nuestra etiqueta lleva dibujado Pemberley y nuestro nombre es Raíces: tener un lugar al que pertenecer. Lo que nos pertenece.</p></div></div>
+</div></section>
+
+<section class="band" id="regalos" style="background:var(--paper)"><div class="wrap">
+<p class="kicker">CLUB RAÍCES</p>
+<h2 class="h2">Canjea tus puntos por regalos</h2>
+<p class="intro">Cada compra de Raíces trae un código QR. Escanéalo, suma puntos y cámbialos por estos regalos.</p>
+<div class="how">
+<div><p class="n">1</p><p>Compra la caja de la colección o una botella.</p></div>
+<div><p class="n">2</p><p>Escanea el QR y escribe tu código: <b>+500 puntos</b> por compra.</p></div>
+<div><p class="n">3</p><p>Cuando llegues a los puntos de un regalo, canjéalo.</p></div>
+</div>
+<div class="gifts" id="gifts"></div>
+</div></section>
+
+<section class="band desk" id="canjear"><div class="wrap">
+<p class="kicker">TU CÓDIGO QR</p>
+<h2 class="h2">Abre tu carta y suma puntos</h2>
+<p class="intro">Escribe el código de la tarjeta que venía con tu compra. Cada código vale una sola vez.</p>
+<div class="redeem">
+<div class="card">
+<form id="f"><label for="code">Tu código Raíces</label>
+<div class="row"><input id="code" autocomplete="off" placeholder="RAI-0000" maxlength="8"><button class="cta" type="submit">Abrir la carta</button></div>
+<p class="msg" id="msg" role="status"></p></form>
+<div class="letter"><div class="env" id="env"><div class="in"><p class="small">Has sumado</p><h4>+500 puntos</h4><p id="ltext" style="margin-top:6px;font-size:15px"></p></div><div class="flap"></div><div class="seal">R</div></div></div>
+<p class="demo">Códigos de ejemplo para la demostración: <button type="button" data-c="RAI-1813">RAI-1813</button><button type="button" data-c="RAI-0420">RAI-0420</button><button type="button" data-c="RAI-2026">RAI-2026</button><button type="button" data-c="RAI-1775">RAI-1775</button><button type="button" data-c="RAI-1817">RAI-1817</button></p>
+</div>
+<div class="card">
+<p class="kicker">TUS PUNTOS</p>
+<p class="total" id="total">0</p>
+<p class="next" id="next"></p>
+<ul class="hist" id="hist"></ul>
+<p class="demo"><a href="#regalos" style="color:var(--olive)">Ver los regalos</a> · <button type="button" id="reset">Empezar de cero</button></p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="coleccion"><div class="wrap">
+<p class="kicker">LA COLECCIÓN</p>
+<h2 class="h2">Una entrega cada temporada</h2>
+<p class="intro">Después de esta primera entrega llegarán otras nuevas, cada una con su caja y su tarrito. Muy pronto se desbloquean.</p>
+<div class="coll">
+<div class="vol now"><p class="n">Nº 1</p><h3>Orgullo y prejuicio</h3><p class="small" style="color:inherit">Ya disponible</p></div>
+<div class="vol locked"><p class="n">Nº 2</p><svg class="lock" width="58" height="70" viewBox="0 0 86 104" role="img" aria-label="Bloqueada"><path d="M20 46V30a23 23 0 0 1 46 0v16" fill="none" stroke="#7D7973" stroke-width="9" stroke-linecap="round"/><rect x="6" y="44" width="74" height="56" rx="8" fill="#9A968F"/><circle cx="43" cy="68" r="7" fill="#DDDAD3"/><rect x="40" y="70" width="6" height="16" rx="3" fill="#DDDAD3"/></svg><p class="small">Próximamente</p></div>
+<div class="vol locked"><p class="n">Nº 3</p><svg class="lock" width="58" height="70" viewBox="0 0 86 104" role="img" aria-label="Bloqueada"><path d="M20 46V30a23 23 0 0 1 46 0v16" fill="none" stroke="#7D7973" stroke-width="9" stroke-linecap="round"/><rect x="6" y="44" width="74" height="56" rx="8" fill="#9A968F"/><circle cx="43" cy="68" r="7" fill="#DDDAD3"/><rect x="40" y="70" width="6" height="16" rx="3" fill="#DDDAD3"/></svg><p class="small">Próximamente</p></div>
+<div class="vol locked"><p class="n">Nº 4</p><svg class="lock" width="58" height="70" viewBox="0 0 86 104" role="img" aria-label="Bloqueada"><path d="M20 46V30a23 23 0 0 1 46 0v16" fill="none" stroke="#7D7973" stroke-width="9" stroke-linecap="round"/><rect x="6" y="44" width="74" height="56" rx="8" fill="#9A968F"/><circle cx="43" cy="68" r="7" fill="#DDDAD3"/><rect x="40" y="70" width="6" height="16" rx="3" fill="#DDDAD3"/></svg><p class="small">Próximamente</p></div>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p class="s">Raíces</p>
+<p class="lead" style="margin:4px 0 12px">Lo que nos pertenece.</p>
+<p class="small">Raíces es una marca ficticia creada para una propuesta creativa de la asignatura Textos literarios básicos. Los códigos, los puntos y los regalos son una demostración.</p>
+</div></footer>
+
+<script>
+{
+const GIFTS=[
+ {id:'tarrito',img:'g_tarrito',name:'Tarrito de aceite (100 ml)',pts:500,txt:'Para probarlo o para regalarlo.'},
+ {id:'marca',img:'g_marca',name:'Marcapáginas',pts:750,txt:'En acuarela, con borla de seda.'},
+ {id:'bolsa',img:'g_bolsa',name:'Tote bag exclusiva',pts:1000,txt:'Para el mercado o la librería.'},
+ {id:'botella',img:'g_botella',name:'Botella de aceite (500 ml)',pts:1500,txt:'Nuestro aceite para tu mesa de todos los días.'},
+ {id:'pack',img:'g_pack',name:'Pack regalo',pts:2000,txt:'Una caja para regalar a quien quieras.'},
+ {id:'diario',img:'g_diario',name:'Diario literario',pts:2500,txt:'Para apuntar lo que lees… y lo que cocinas.'}];
+const $=id=>document.getElementById(id);
+let st={codes:[],spent:[]};
+try{const s=JSON.parse(localStorage.getItem('rai-pts')||'null');if(s&&Array.isArray(s.codes)&&Array.isArray(s.spent))st=s}catch(e){}
+const save=()=>{try{localStorage.setItem('rai-pts',JSON.stringify(st))}catch(e){}};
+const fmt=n=>n.toLocaleString('es-ES');
+const bal=()=>st.codes.length*500-st.spent.reduce((a,id)=>a+GIFTS.find(g=>g.id===id).pts,0);
+$('gifts').innerHTML=GIFTS.map(g=>`<article class="gift" id="g-${g.id}"><img src="${g.img}.jpg" alt="${g.name}, ${fmt(g.pts)} puntos" loading="lazy"><div class="f"><p>${g.txt}</p><div class="bar" aria-hidden="true"><i></i></div><button class="cta" type="button" data-g="${g.id}">Canjear · ${fmt(g.pts)} puntos</button></div></article>`).join('');
+function render(){
+ const b=bal();$('total').textContent=fmt(b);
+ const nxt=GIFTS.find(g=>g.pts>b);
+ $('next').textContent=nxt?`Te faltan ${fmt(nxt.pts-b)} puntos para: ${nxt.name.toLowerCase()}.`:'¡Puedes canjear cualquier regalo!';
+ GIFTS.forEach(g=>{const el=$('g-'+g.id);el.querySelector('i').style.width=Math.min(100,b/g.pts*100)+'%';
+  el.querySelector('button').disabled=b<g.pts;el.classList.toggle('ok',b>=g.pts)});
+ const h=[...st.codes.map(c=>[`Código ${c}`,'+500']),...st.spent.map(id=>{const g=GIFTS.find(x=>x.id===id);return[`Canjeado: ${g.name}`,'−'+fmt(g.pts)]})];
+ $('hist').innerHTML=h.length?h.map(x=>`<li><span>${x[0]}</span><span>${x[1]}</span></li>`).join(''):'<li>Aún no has sumado puntos.</li>';
+}
+render();
+const env=$('env');
+$('f').addEventListener('submit',e=>{e.preventDefault();const code=$('code').value.trim().toUpperCase();
+ if(!/^RAI-\d{4}$/.test(code)){$('msg').textContent='El código tiene este formato: RAI-0000.';return}
+ if(st.codes.includes(code)){$('msg').textContent='Este código ya se ha usado.';return}
+ st.codes.push(code);save();render();
+ env.classList.remove('open');void env.offsetWidth;$('ltext').textContent='Ya tienes '+fmt(bal())+' puntos.';
+ requestAnimationFrame(()=>env.classList.add('open'));$('msg').textContent='¡Código correcto!';$('code').value=''});
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{$('code').value=b.dataset.c;$('code').focus()}));
+$('gifts').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b||b.disabled)return;
+ const g=GIFTS.find(x=>x.id===b.dataset.g);st.spent.push(g.id);save();render();
+ b.textContent='¡Canjeado! Te lo enviamos';setTimeout(()=>{b.textContent=`Canjear · ${fmt(g.pts)} puntos`},2600)});
+$('reset').addEventListener('click',()=>{st={codes:[],spent:[]};save();render();env.classList.remove('open');$('msg').textContent=''});
+}
+</script>
+</body>
+</html>
